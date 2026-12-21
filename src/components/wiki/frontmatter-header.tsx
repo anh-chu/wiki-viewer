@@ -2,6 +2,7 @@
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { Fragment, useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { useFrontmatterStore } from "@/stores/frontmatter-store";
 
 type FmValue =
 	| string
@@ -43,9 +44,12 @@ function fmt(v: unknown): string {
 
 export function FrontmatterHeader({ data }: Props) {
 	const [showRaw, setShowRaw] = useState(false);
-	// Frontmatter is metadata, not content: collapsed by default so the page
-	// reads the same as on the site, with the panel one click away for editing.
-	const [open, setOpen] = useState(false);
+	// Open by default; the "Collapse properties by default" setting starts it
+	// as a one-line toggle instead.
+	const collapsedByDefault = useFrontmatterStore((s) => s.collapsed);
+	const [override, setOverride] = useState<boolean | null>(null);
+	const open = override ?? !collapsedByDefault;
+	const setOpen = setOverride;
 	const keys = Object.keys(data);
 	if (keys.length === 0) return null;
 	if (!open) {
