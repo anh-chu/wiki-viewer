@@ -30,6 +30,7 @@ import {
 	DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { useFrontmatterStore } from "@/stores/frontmatter-store";
 import type { OpenFile } from "@/types/wiki";
 import {
 	VIEW_ALIGN_CLASS,
@@ -219,6 +220,8 @@ export function ViewerPane({
 	sidebarCollapsed,
 	readOnly = false,
 }: ViewerPaneProps) {
+	const frontmatterCollapsed = useFrontmatterStore((s) => s.collapsed);
+	const toggleFrontmatterCollapsed = useFrontmatterStore((s) => s.toggle);
 	// Once an editor has rendered for this file, keep it mounted through reloads.
 	//
 	// `fileLoading` goes true on every external change, not just the first load. Swapping
@@ -552,6 +555,16 @@ export function ViewerPane({
 											)}
 										</DropdownMenuItem>
 									))}
+									<DropdownMenuSeparator />
+									<DropdownMenuItem
+										onClick={toggleFrontmatterCollapsed}
+										className="flex items-center justify-between text-xs"
+									>
+										Collapse properties by default
+										{frontmatterCollapsed && (
+											<Check className="h-3.5 w-3.5" />
+										)}
+									</DropdownMenuItem>
 								</>
 							)}
 						</>,
